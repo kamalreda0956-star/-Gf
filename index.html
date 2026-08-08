@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زملاء Gf — إنجليزي Side by Side بروح الزملاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;900&family=Cairo:wght@400;600;700&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F172A;--card:#1E293B;--cyan:#38BDF8;--yellow:#FACC15;--white:#F1F5F9;--ok:#4ADE80;--no:#F87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font-family:'Cairo',sans-serif;min-height:100vh}
+.en{font-family:'Poppins',sans-serif;direction:ltr;text-align:left}
+h1,h2,h3,.logoTxt{font-family:'Alexandria','Cairo',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none}
+/* ===== Navbar ===== */
+nav{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(15,23,42,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--yellow)}
+nav .logoTxt{font-size:1.3rem;font-weight:900}
+nav .logoTxt b{color:var(--yellow)}
+nav a{color:var(--white);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 10px;border-radius:10px}
+nav a:hover{background:var(--card);color:var(--cyan)}
+nav .sp{flex:1}
+/* ===== Landing ===== */
+#landing{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.panel{position:relative;z-index:2;background:rgba(15,23,42,.9);border:3px solid var(--cyan);border-radius:26px;box-shadow:0 0 40px rgba(56,189,248,.55);padding:34px 40px;text-align:center;max-width:640px;margin:90px 16px 30px}
+.panel h1{font-size:2.6rem;font-weight:900}
+.panel h1 b{color:var(--yellow);font-family:'Poppins';font-weight:800}
+.panel p{font-size:1.15rem;margin:12px 0 22px;color:#CFE8FF}
+.btnRow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--yellow);color:#0F172A;font-weight:800;font-size:1.05rem;padding:13px 30px;border-radius:999px;transition:.2s}
+.btn:hover{transform:scale(1.06)}
+.btnO{background:transparent;color:var(--cyan);border:2px solid var(--cyan);font-weight:800;font-size:1.05rem;padding:13px 30px;border-radius:999px}
+.btnO:hover{background:rgba(56,189,248,.15)}
+.credit{position:relative;z-index:2;position:absolute;bottom:14px;right:0;left:0;text-align:center;font-weight:700;color:#fff;text-shadow:0 2px 8px #000}
+/* ===== Pages ===== */
+.page{display:none;padding:96px 16px 60px;max-width:980px;margin:auto}
+.page.on{display:block}
+h2.tt{font-size:1.7rem;font-weight:900;margin-bottom:6px}
+h2.tt span{color:var(--yellow)}
+.sub{color:#94A3B8;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--card);color:var(--white);border:2px solid #334155;padding:7px 14px;border-radius:999px;font-weight:700}
+.chip.on{border-color:var(--cyan);color:var(--cyan)}
+.card{background:var(--card);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qBox{direction:ltr;text-align:center;font-family:'Poppins';font-size:1.35rem;font-weight:700;margin:10px 0}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:ltr}
+.opt{background:#334155;color:var(--white);font-family:'Poppins';font-weight:700;font-size:1.1rem;padding:12px 26px;border-radius:14px;border:3px solid transparent}
+.opt:hover{border-color:var(--cyan)}
+.opt.ok{border-color:var(--ok);color:var(--ok);box-shadow:0 0 14px rgba(74,222,128,.6)}
+.opt.no{border-color:var(--no);color:var(--no)}
+input[type=text],textarea{background:#0B1222;color:var(--white);border:2px solid #334155;border-radius:12px;padding:10px 14px;font-size:1.05rem;width:100%;max-width:420px;font-family:'Poppins';direction:ltr}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+.hud{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.streak{font-size:1.4rem;font-weight:900;color:var(--yellow)}
+.lvl{background:var(--cyan);color:#0F172A;font-weight:800;padding:4px 14px;border-radius:999px;font-size:.85rem}
+.spk{background:var(--cyan);color:#0F172A;border-radius:50%;width:40px;height:40px;font-size:1.1rem;font-weight:800}
+/* ===== Reading ===== */
+.passage{direction:ltr;text-align:left;font-family:'Poppins';font-size:1.25rem;line-height:2.1}
+.passage .w{cursor:pointer;border-radius:6px;padding:1px 2px}
+.passage .w:hover{background:rgba(56,189,248,.3);color:var(--cyan)}
+#pop{position:fixed;z-index:99;display:none;background:#E8E8E8;color:#111;border-radius:14px;padding:12px 16px;max-width:270px;box-shadow:0 10px 30px rgba(0,0,0,.5);direction:rtl}
+#pop .ar{color:#B45309;font-weight:800;font-size:1.15rem}
+#pop .pos{font-size:.8rem;color:#555}
+#pop .ctx{direction:ltr;text-align:left;font-family:'Poppins';font-size:.8rem;color:#333;margin-top:6px}
+/* ===== Toast ===== */
+#toast{position:fixed;bottom:26px;right:50%;transform:translateX(50%);z-index:120;display:none;background:var(--yellow);color:#0F172A;font-weight:800;font-size:1.1rem;padding:14px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+#toast::after{content:"";position:absolute;bottom:-12px;right:50%;transform:translateX(50%);border:12px solid transparent;border-top-color:var(--yellow);border-bottom:0}
+/* ===== Modal ===== */
+#modal{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.85);display:none;align-items:center;justify-content:center}
+#modal .m{background:var(--card);border:3px solid var(--cyan);border-radius:22px;padding:30px 36px;text-align:center}
+#modal h3{font-size:1.5rem;margin-bottom:18px}
+.gB{background:#3B82F6;color:#fff;font-weight:800;font-size:1.15rem;padding:12px 30px;border-radius:14px;margin:6px}
+.gG{background:#EC4899;color:#fff;font-weight:800;font-size:1.15rem;padding:12px 30px;border-radius:14px;margin:6px}
+/* ===== Exam ===== */
+.timer{background:var(--no);color:#fff;font-weight:800;padding:6px 18px;border-radius:999px;font-family:'Poppins'}
+.secT{color:var(--cyan);font-weight:900;margin:18px 0 8px;font-size:1.2rem}
+footer{padding:26px;text-align:center;font-weight:700;color:#94A3B8;border-top:1px solid #1E293B;margin-top:40px}
+footer b{color:var(--yellow)}
+.homeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.homeGrid .card{text-align:center;cursor:pointer;border:2px solid #334155;transition:.2s}
+.homeGrid .card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.homeGrid .ic{font-size:2.6rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <svg width="44" height="44" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><circle cx="63" cy="40" r="24" fill="#38BDF8"/><path d="M75 58 L84 70 L68 62 Z" fill="#38BDF8"/><circle cx="44" cy="42" r="27" fill="#FACC15"/><path d="M30 62 L22 76 L40 66 Z" fill="#FACC15"/><text x="44" y="52" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="26" fill="#0F172A">Gf</text><path d="M26 76 Q40 68 50 76 Q60 68 74 76 L74 84 Q60 76 50 84 Q40 76 26 84 Z" fill="none" stroke="#F1E9D8" stroke-width="4"/></svg>
+  <span class="logoTxt">زملاء <b>Gf</b></span>
+  <span class="sp"></span>
+  <a href="#" onclick="go('landing')">الرئيسية</a>
+  <a href="#" onclick="go('home')">المذاكرة</a>
+  <a href="#" onclick="go('vocab')">المفردات</a>
+  <a href="#" onclick="go('grammar')">القواعد</a>
+  <a href="#" onclick="go('reading')">القراءة</a>
+  <a href="#" onclick="go('exam')">الامتحان الشامل</a>
+</nav>
+
+<!-- ============ Landing (الصورة هنا بس) ============ -->
+<section id="landing">
+  <img id="heroImg" src="kamal.jpg" alt="" onerror="this.style.display='none'">
+  <div class="panel">
+    <h1>زملاء <b>Gf</b></h1>
+    <p>منصتنا إحنا.. إنجليزي Side by Side بروح الزملاء 🚀</p>
+    <div class="btnRow">
+      <button class="btn" onclick="startApp()">يلا نبدأ 🎮</button>
+      <button class="btnO" onclick="startApp('exam')">الامتحان الشامل 📝</button>
+    </div>
+  </div>
+  <div class="credit">تصميم وتطوير: كمال رضا ✍️</div>
+</section>
+
+<!-- ============ Home ============ -->
+<section id="home" class="page">
+  <h2 class="tt">أهلاً يا <span id="helloName">بطل</span> 👋</h2>
+  <p class="sub">اختار القسم اللي عايزه.. وكل قسم بيراقب مستواك ويرقّيك لوحده 💪</p>
+  <div class="homeGrid">
+    <div class="card" onclick="go('vocab')"><div class="ic">🃏</div><h3>المفردات</h3><p>بطاقات + تكرار متباعد (SM-2)</p></div>
+    <div class="card" onclick="go('grammar')"><div class="ic">🧠</div><h3>القواعد</h3><p>هرم المستويات الأربعة</p></div>
+    <div class="card" onclick="go('reading')"><div class="ic">📖</div><h3>القراءة</h3><p>اضغط على أي كلمة تفهمها وتنطقها</p></div>
+    <div class="card" onclick="go('exam')"><div class="ic">📝</div><h3>الامتحان الشامل</h3><p>3 أقسام + وقت + نموذج إجابة</p></div>
+  </div>
+</section>
+
+<!-- ============ Vocab ============ -->
+<section id="vocab" class="page">
+  <h2 class="tt">المفردات <span>🃏</span></h2>
+  <p class="sub">اختار الوحدة.. بطاقات للحفظ أو اختبار بيرقّيك من اختيار من متعدد لحد الاستماع</p>
+  <div class="chips" id="vChips"></div>
+  <div class="btnRow" style="justify-content:flex-start">
+    <button class="btn" onclick="startCards()">بطاقات المراجعة 🔄</button>
+    <button class="btnO" onclick="startVQuiz()">اختبار المفردات 🎯</button>
+  </div>
+  <div id="vArea"></div>
+</section>
+
+<!-- ============ Grammar ============ -->
+<section id="grammar" class="page">
+  <h2 class="tt">القواعد <span>🧠</span></h2>
+  <p class="sub">كل وحدة فيها القاعدة + 4 مستويات: اختيار → فراغ → تحويل → تصحيح أخطاء. غلطت؟ بترجع للمستوى الأول 🔁</p>
+  <div class="chips" id="gChips"></div>
+  <div id="gArea"></div>
+</section>
+
+<!-- ============ Reading ============ -->
+<section id="reading" class="page">
+  <h2 class="tt">القراءة <span>📖</span></h2>
+  <p class="sub">اضغط على أي كلمة في القطعة → ترجمتها بالعربي + نطق أمريكي 🇺🇸 + نوعها + جملتها</p>
+  <div class="chips" id="rChips"></div>
+  <div id="rArea"></div>
+</section>
+
+<!-- ============ Exam ============ -->
+<section id="exam" class="page">
+  <h2 class="tt">الامتحان الشامل <span>📝</span></h2>
+  <div id="eArea"></div>
+</section>
+
+<div id="pop"></div>
+<div id="toast"></div>
+<div id="modal"><div class="m">
+  <h3>إنت ولد ولا بنت؟ 😄</h3>
+  <button class="gB" onclick="setGender('b')">ولد 🧢</button>
+  <button class="gG" onclick="setGender('g')">بنت 💅</button>
+</div></div>
+
+<footer>زملاء Gf — منصتنا إحنا 🚀 &nbsp;|&nbsp; تصميم وتطوير: <b>كمال رضا</b></footer>
+
+<script>
+/* ================= البيانات ================= */
+const V={
+1:[["name","الاسم","اسم"],["address","العنوان","اسم"],["telephone number","رقم التليفون","اسم"],["e-mail address","الإيميل","اسم"],["Hello","مرحبًا","تحية"],["Nice to meet you","سعيد بلقائك","تحية"]],
+2:[["pen","قلم جاف","اسم"],["pencil","قلم رصاص","اسم"],["notebook","كراسة","اسم"],["desk","ديسك","اسم"],["board","سبورة","اسم"],["kitchen","المطبخ","اسم"],["bedroom","غرفة النوم","اسم"],["bathroom","الحمام","اسم"],["bank","بنك","اسم"],["hospital","مستشفى","اسم"],["library","مكتبة","اسم"],["supermarket","سوبر ماركت","اسم"]],
+3:[["sleeping","نايم","فعل"],["singing","بيغني","فعل"],["studying","بيذاكر","فعل"],["cooking dinner","بيطبخ العشا","فعل"],["drinking milk","بيشرب حليب","فعل"],["eating breakfast","بيفطر","فعل"],["swimming","بيعوم","فعل"],["watching TV","بيتفرج على التلفزيون","فعل"]],
+4:[["brushing my teeth","بنظف سناني","فعل"],["cleaning his apartment","بينضف شقته","فعل"],["doing her homework","بتعمل واجبها","فعل"],["feeding her cat","بتطعم قطتها","فعل"],["fixing your car","بتصلح عربيتك","فعل"],["washing my car","بغسل عربيتي","فعل"]],
+5:[["tall","طويل","صفة"],["short","قصير","صفة"],["young","صغير في السن","صفة"],["old","كبير","صفة"],["married","متجوز","صفة"],["single","أعزب","صفة"],["handsome","وسيم","صفة"],["beautiful","جميلة","صفة"],["expensive","غالي","صفة"],["cheap","رخيص","صفة"],["easy","سهل","صفة"],["difficult","صعب","صفة"],["noisy","مزعج","صفة"],["quiet","هادي","صفة"],["sunny","مشمس","صفة"]],
+6:[["wife","زوجة","اسم"],["husband","زوج","اسم"],["parents","الأب والأم","اسم"],["son","ابن","اسم"],["daughter","بنت (ابنة)","اسم"],["sister","أخت","اسم"],["brother","أخ","اسم"],["grandmother","جدة","اسم"],["grandfather","جد","اسم"],["cousin","ابن/بنت العم أو الخال","اسم"]],
+7:[["airport","مطار","اسم"],["bakery","مخبز","اسم"],["barber shop","حلاق","اسم"],["bus station","محطة الأتوبيس","اسم"],["hotel","فندق","اسم"],["laundromat","مغسلة ملابس","اسم"],["police station","قسم الشرطة","اسم"],["post office","البريد","اسم"],["shopping mall","مول","اسم"],["elevator","أسانسير","اسم"]],
+8:[["belt","حزام","اسم"],["boots","جزمة برقبة","اسم"],["coat","بالطو","اسم"],["dress","فستان","اسم"],["glasses","نظارة","اسم"],["hat","كاب","اسم"],["jacket","جاكت","اسم"],["jeans","جينز","اسم"],["necklace","سلسلة","اسم"],["pants","بنطلون","اسم"],["shirt","قميص","اسم"],["skirt","تنورة","اسم"],["socks","شراب","اسم"],["umbrella","شمسية","اسم"],["watch","ساعة يد","اسم"]],
+9:[["call","يتصل","فعل"],["cook","يطبخ","فعل"],["drive","يسوق","فعل"],["sell","يبيع","فعل"],["work","يشتغل","فعل"],["Egyptian","مصري","صفة"],["Italian","إيطالي","صفة"],["French","فرنساوي","صفة"],["Arabic","عربي","صفة"],["Spanish","إسباني","صفة"]],
+10:[["Sunday","الأحد","اسم"],["Monday","الإثنين","اسم"],["Tuesday","التلاتاء","اسم"],["Wednesday","الأربعاء","اسم"],["Thursday","الخميس","اسم"],["Friday","الجمعة","اسم"],["Saturday","السبت","اسم"],["active","نشيط","صفة"],["busy","مشغول","صفة"],["outgoing","اجتماعي","صفة"],["popular","مشهور","صفة"],["shy","خجول","صفة"]],
+11:[["day","يوم","اسم"],["week","أسبوع","اسم"],["month","شهر","اسم"],["year","سنة","اسم"],["weekend","ويكند","اسم"],["long hair","شعر طويل","اسم"],["curly hair","شعر كيرلي","اسم"],["brown eyes","عيون بنية","اسم"],["blue eyes","عيون زرقاء","اسم"]],
+12:[["angry","غضبان","صفة"],["embarrassed","محرج","صفة"],["happy","مبسوط","صفة"],["hungry","جعان","صفة"],["nervous","متوتر","صفة"],["sad","زعلان","صفة"],["scared","خائف","صفة"],["sick","تعبان","صفة"],["thirsty","عطشان","صفة"],["tired","مرهق","صفة"],["cry","يعيط","فعل"],["smile","يبتسم","فعل"],["shout","يزعق","فعل"]],
+13:[["actor","ممثل","اسم"],["baker","خباز","اسم"],["chef","شيف","اسم"],["mechanic","ميكانيكي","اسم"],["teacher","مدرس","اسم"],["singer","مغني","اسم"],["fix","يصلح","فعل"],["bake","يخبز","فعل"],["teach","يدرّس","فعل"]],
+14:[["spring","ربيع","اسم"],["summer","صيف","اسم"],["fall","خريف","اسم"],["winter","شتاء","اسم"],["January","يناير","اسم"],["February","فبراير","اسم"],["March","مارس","اسم"],["April","أبريل","اسم"],["May","مايو","اسم"],["June","يونيو","اسم"],["July","يوليو","اسم"],["August","أغسطس","اسم"],["September","سبتمبر","اسم"],["October","أكتوبر","اسم"],["November","نوفمبر","اسم"],["December","ديسمبر","اسم"]],
+15:[["cold","دور برد","اسم"],["cough","كحة","اسم"],["fever","سخونية","اسم"],["headache","صداع","اسم"],["sore throat","التهاب حلق","اسم"],["toothache","وجع سنة","اسم"],["stomachache","وجع بطن","اسم"]],
+16:[["buy – bought","يشتري – اشترى","فعل شاذ"],["go – went","يروح – راح","فعل شاذ"],["eat – ate","ياكل – اكل","فعل شاذ"],["see – saw","يشوف – شاف","فعل شاذ"],["write – wrote","يكتب – كتب","فعل شاذ"],["forget – forgot","ينسى – نسي","فعل شاذ"],["steal – stole","يسرق – سرق","فعل شاذ"]],
+17:[["was / were","كان / كانوا","فعل"],["be born","يتولد","فعل"],["grow up","يكبر","فعل"],["dirty","وسخ","صفة"],["clean","نضيف","صفة"],["comfortable","مريح","صفة"],["enormous","ضخم","صفة"],["exciting","ممتع","صفة"]]
+};
+const G={
+1:{r:"فعل To Be في المضارع: I am — he/she/it is — we/you/they are",q:[
+{t:"mc",q:"My name ___ Kamal.",o:["am","is","are","be"],a:"is",w:"name مفرد فياخد is"},
+{t:"fill",q:"I ___ from Egypt.",a:"am",w:"الضمير I بياخد am دايمًا"},
+{t:"trans",q:"حوّل لسؤال Yes/No: She is a teacher.",a:"is she a teacher",w:"نقدّم فعل To Be قبل الفاعل"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: She are from Cairo.",a:"is",w:"She مفرد فياخد is مش are"}]},
+2:{r:"سؤال المكان: Where is (مفرد) / Where are (جمع) + ضمائر الفاعل",q:[
+{t:"mc",q:"Where ___ the book? It's on the desk.",o:["is","are","am","be"],a:"is",w:"the book مفرد"},
+{t:"fill",q:"Where are Mr. and Mrs. Jones? ___ are in the yard.",a:"they",w:"Mr. and Mrs. جمع → They"},
+{t:"trans",q:"اكتب السؤال للإجابة دي: He's in the kitchen.",a:"where is he",w:"سؤال مكان = Where + is + الضمير"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: Where is the children?",a:"are",w:"children جمع فياخدوا are"}]},
+3:{r:"المضارع المستمر: am/is/are + فعل-ing لحدث بيحصل دلوقتي",q:[
+{t:"mc",q:"What's Tom doing? He's ___.",o:["eating","eat","eats","ate"],a:"eating",w:"مستمر = be + ing"},
+{t:"fill",q:"He ___ (cook) dinner now.",a:"is cooking",w:"now علامة المستمر"},
+{t:"trans",q:"حوّل لسؤال: She is singing.",a:"is she singing",w:"نقدّم is قبل الفاعل"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الناقصة الصح: What you doing?",a:"are",w:"لازم فعل To Be: What are you doing?"}]},
+4:{r:"الإجابات القصيرة (Yes, I am / No, he isn't) + صفات الملكية my-his-her-its-our-your-their",q:[
+{t:"mc",q:"Are you busy? Yes, I ___.",o:["am","is","are","be"],a:"am",w:"I → am"},
+{t:"fill",q:"She's cleaning ___ room.",a:"her",w:"She → her"},
+{t:"trans",q:"اكتب السؤال الكامل: (he / tall) → إجابة: Yes, he is.",a:"is he tall",w:"سؤال Yes/No بـ To Be"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: He's fixing him car.",a:"his",w:"ملكية: his car مش him car"}]},
+5:{r:"أسئلة Yes/No بـ To Be + ملكية الأسماء بـ 's",q:[
+{t:"mc",q:"___ Bob tall or short?",o:["Is","Are","Do","Does"],a:"Is",w:"Bob مفرد → Is"},
+{t:"fill",q:"That is ___ house. (Robert)",a:"Robert's",w:"الملكية بـ 's"},
+{t:"trans",q:"حوّل لسؤال Yes/No: He is handsome.",a:"is he handsome",w:"نقدّم Is"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: Is this you umbrella?",a:"your",w:"ملكية: your مش you"}]},
+6:{r:"مراجعة To Be + المستمر + حروف الجر: in / at / in front of",q:[
+{t:"mc",q:"The family is ___ the beach.",o:["at","in","on","to"],a:"at",w:"الشاطئ = at the beach"},
+{t:"fill",q:"The dog is sitting in ___ of the house.",a:"front",w:"in front of = أمام"},
+{t:"trans",q:"اكتب السؤال: The book is on the desk.",a:"where is the book",w:"سؤال مكان بـ Where"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: He is in the beach.",a:"at",w:"الشاطئ بياخد at"}]},
+7:{r:"There is (مفرد) / There are (جمع) + حروف جر المكان",q:[
+{t:"mc",q:"There ___ two windows in the bedroom.",o:["are","is","am","be"],a:"are",w:"two windows جمع"},
+{t:"fill",q:"___ a laundromat on Main Street.",a:"There's",w:"مفرد → There is"},
+{t:"trans",q:"حوّل لسؤال: There is a bank.",a:"is there a bank",w:"نقدّم Is there"},
+{t:"err",q:"في غلطة.. اكتب الكلمتين الصح: There's two windows.",a:"there are",w:"جمع → There are"}]},
+8:{r:"الجمع + أدوات الإشارة This/That (مفرد) These/Those (جمع) + الصفة قبل الاسم",q:[
+{t:"mc",q:"These are my ___.",o:["boots","boot","a boot","bootses"],a:"boots",w:"These → جمع"},
+{t:"fill",q:"I want two ___. (shirt)",a:"shirts",w:"two → جمع"},
+{t:"trans",q:"حوّل للجمع: This is my shirt.",a:"these are my shirts",w:"This→These و is→are و جمع الاسم"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: Are this your boots?",a:"these",w:"boots جمع → these"}]},
+9:{r:"المضارع البسيط: عادة/حقيقة.. he/she/it بيزود s",q:[
+{t:"mc",q:"He ___ in Rome.",o:["lives","live","living","lived"],a:"lives",w:"He → فعل+s"},
+{t:"fill",q:"She ___ (live) in Cairo.",a:"lives",w:"She → lives"},
+{t:"trans",q:"حوّل لسؤال: Julie works at the mall.",a:"does julie work at the mall",w:"سؤال بـ Does والفعل يرجع أصل"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: He don't work here.",a:"doesn't",w:"He → doesn't"}]},
+10:{r:"أسئلة ونفي المضارع البسيط: Do/Does + don't/doesn't",q:[
+{t:"mc",q:"___ you like Chinese food?",o:["Do","Does","Did","Are"],a:"Do",w:"you → Do"},
+{t:"fill",q:"She ___ (not/like) American food.",a:"doesn't like",w:"She → doesn't + أصل الفعل"},
+{t:"trans",q:"حوّل للنفي: I like Chinese food.",a:"i don't like chinese food",w:"نفي بـ don't"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: She don't like Chinese food.",a:"doesn't",w:"She → doesn't"}]},
+11:{r:"ضمائر المفعول me-him-her... + have/has + ظرف التكرار قبل الفعل",q:[
+{t:"mc",q:"He calls ___ every night. (أنا)",o:["me","I","my","mine"],a:"me",w:"بعد الفعل ضمير مفعول: me"},
+{t:"fill",q:"She ___ blue eyes.",a:"has",w:"She → has"},
+{t:"trans",q:"رتّب: always / I / wash / my / car",a:"i always wash my car",w:"الظرف قبل الفعل الأساسي"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: She have blue eyes.",a:"has",w:"She → has"}]},
+12:{r:"مضارع بسيط = عادة ↔ مضارع مستمر = بيحصل دلوقتي (حتى لو مش عادة)",q:[
+{t:"mc",q:"I always ___ when I'm sad.",o:["cry","crying","am cry","cried"],a:"cry",w:"always → مضارع بسيط"},
+{t:"fill",q:"Today, I ___ (sleep) on the floor.",a:"am sleeping",w:"Today = استثناء دلوقتي → مستمر"},
+{t:"trans",q:"حوّل لمستحدث دلوقتي: He washes the dishes. (now)",a:"he is washing the dishes",w:"مستمر = is + ing"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: Do you usually sleeping on the floor?",a:"sleep",w:"usually → مضارع بسيط: sleep"}]},
+13:{r:"Can للقدرة (بدون s) + have to/has to للالتزام",q:[
+{t:"mc",q:"Can you sing? Yes, I ___.",o:["can","do","am","have"],a:"can",w:"سؤال Can جوابه Can"},
+{t:"fill",q:"They ___ work today. (التزام)",a:"have to",w:"They → have to"},
+{t:"trans",q:"حوّل للنفي: I can swim.",a:"i can't swim",w:"نفي can = can't"},
+{t:"err",q:"في غلطة.. اكتب الجملة الصح: He can to swim.",a:"he can swim",w:"can بعدها فعل مباشرة بدون to"}]},
+14:{r:"المستقبل: am/is/are going to + فعل.. و want to (he/she → wants)",q:[
+{t:"mc",q:"He's going to ___ his car.",o:["fix","fixes","fixing","fixed"],a:"fix",w:"going to + أصل الفعل"},
+{t:"fill",q:"I want ___ swimming.",a:"to go",w:"want to + فعل"},
+{t:"trans",q:"حوّل لسؤال: She is going to cook.",a:"is she going to cook",w:"نقدّم Is"},
+{t:"err",q:"في غلطة.. اكتب الجملة الصح: She going to eat.",a:"she is going to eat",w:"ناقص فعل To Be: is"}]},
+15:{r:"الماضي المنتظم: فعل + ed (بنطق t / d / id) لكل الضمائر",q:[
+{t:"mc",q:"Yesterday, I ___.",o:["worked","work","works","working"],a:"worked",w:"Yesterday → ماضي"},
+{t:"fill",q:"She ___ (clean) her room yesterday.",a:"cleaned",w:"ماضي منتظم + ed"},
+{t:"trans",q:"حوّل للماضي: I clean my apartment every day.",a:"i cleaned my apartment yesterday",w:"every day → yesterday والفعل +ed"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: I goed to school.",a:"went",w:"go شاذ: went مش goed"}]},
+16:{r:"أسئلة الماضي: Did + فاعل + أصل الفعل.. وجوابها did/didn't",q:[
+{t:"mc",q:"Did you go to the bank? Yes, I ___.",o:["did","do","was","gone"],a:"did",w:"سؤال Did جوابه did"},
+{t:"fill",q:"What did you ___ yesterday? (do)",a:"do",w:"بعد Did الفعل يرجع أصله"},
+{t:"trans",q:"اكتب السؤال: (you / go / to the bank)",a:"did you go to the bank",w:"Did + فاعل + أصل الفعل"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: Did you went to school?",a:"go",w:"بعد Did أصل الفعل: go"}]},
+17:{r:"ماضي To Be: I/he/she/it was — we/you/they were (والنفي wasn't/weren't)",q:[
+{t:"mc",q:"They ___ tired yesterday.",o:["were","was","are","is"],a:"were",w:"They → were"},
+{t:"fill",q:"I ___ sick last week.",a:"was",w:"I → was"},
+{t:"trans",q:"حوّل لسؤال: You were at the ballgame.",a:"were you at the ballgame",w:"نقدّم Were"},
+{t:"err",q:"في غلطة.. اكتب الكلمة الصح بس: I were sick yesterday.",a:"was",w:"I → was"}]}
+};
+const P={
+1:{t:"My English Class",ta:"فصلي الإنجليزي",x:"Hello. My name is Maria. I am from Mexico City. My address is 265 Park Street. My telephone number is 741-8906. I am a new student in the English class. Nice to meet you.",c:[["Maria is from Mexico City.",1],["Her telephone number is 741-8907.",0]]},
+2:{t:"All the Students Are Absent",ta:"كل الطلاب غايبين",x:"Today is Monday. The weather is cold and it is raining. I am the teacher. Where are the students? They are absent. The classroom is quiet. The books are on the desks. I am sad. What a shame!",c:[["The students are in the classroom.",0],["The teacher is sad.",1]]},
+3:{t:"In the Yard",ta:"في الحوش",x:"It is a beautiful day. The Chen family is in the yard. Mr. Chen is cooking dinner. Mrs. Chen is reading a book. Their son is playing baseball. Their daughter is listening to music. Everybody is happy.",c:[["Mr. Chen is reading a book.",0],["The daughter is listening to music.",1]]},
+4:{t:"A Busy Day",ta:"يوم مشغول",x:"It is seven in the morning. The people at 159 River Street are busy. Mr. Lopez is fixing his car. Mrs. Lopez is washing the windows. Their son is brushing his teeth. Their daughter is doing her homework. Nobody is sleeping.",c:[["Mr. Lopez is washing the windows.",0],["The son is brushing his teeth.",1]]},
+5:{t:"The Weather Is Terrible",ta:"الجو فظيع",x:"Hello, Anna. This is Julie. How is the weather in your city? The weather here is terrible. It is raining and cold. My vacation is not fun. Is the weather sunny in your city? Yes, it is. You are lucky.",c:[["The weather is sunny in Julie's city.",0],["Anna is lucky.",1]]},
+6:{t:"My Favorite Photograph",ta:"صورتي المفضلة",x:"This is my favorite photograph. My brother is in the park. He is riding his bicycle. My sister is at the beach. She is reading a book. My father is in front of our house. He is washing his car. Everybody is smiling.",c:[["The brother is riding a bicycle.",1],["The father is sleeping.",0]]},
+7:{t:"The New Shopping Mall",ta:"المول الجديد",x:"There is a new shopping mall in Brewster. There are many stores in the mall. There is a big supermarket and a video store. But there are not many people in the small shops on Main Street. The shop owners are sad.",c:[["There is a new mall in Brewster.",1],["The shop owners are happy.",0]]},
+8:{t:"Nothing to Wear",ta:"مفيش حاجة ألبسها",x:"Fred is looking at his closet. I do not have anything to wear, he says. His shirts are dirty. His pants are old. His socks are wet. He puts on a purple jacket and green gloves. Now I look nice, he says.",c:[["Fred's shirts are clean.",0],["Fred puts on a purple jacket.",1]]},
+9:{t:"Mr. and Mrs. DiCarlo",ta:"السيد والسيدة دي كارلو",x:"Mr. and Mrs. DiCarlo live in a small apartment. They speak Italian every day. They read Italian newspapers. Their son Joe lives with them. He speaks English. He reads American newspapers. Mr. DiCarlo is sad. He is afraid of forgetting his language.",c:[["Joe speaks Italian every day.",0],["Mr. DiCarlo is afraid of forgetting his language.",1]]},
+10:{t:"Every Weekend",ta:"كل ويكند",x:"The Garcia family is very busy during the week. But every weekend is important to them. On Saturday, they clean the house together. On Sunday, they visit their grandparents. They never stay home alone on the weekend.",c:[["The Garcia family visits their grandparents on Sunday.",1],["They are not busy during the week.",0]]},
+11:{t:"Close Friends",ta:"أصحاب مقرّبين",x:"I have three close friends. Maria is a famous actress. I see her rarely on TV. Ahmed is a scientist. He works in a big laboratory. Lisa is a news reporter. I call them every week, but I see them rarely.",c:[["Ahmed is a scientist.",1],["The writer sees his friends every day.",0]]},
+12:{t:"A Bad Day at the Office",ta:"يوم وحش في الشغل",x:"Today is a bad day at the office. Mr. Blaine usually types letters, but today he is washing the windows. His secretary is sick. The clerk is on vacation. So Mr. Blaine is doing all the work today. He is very angry.",c:[["Mr. Blaine is doing all the work today.",1],["The secretary is in the office today.",0]]},
+13:{t:"They Can't Go",ta:"مش قادرين يروحوا",x:"Today is Herbert's birthday. He is having a party. But his friends can not come. Jack can not come because he has to work. Maria can not come because she has to study. Tom can not come because he has to fix his car. Herbert is sad.",c:[["Jack has to work today.",1],["Maria can come to the party.",0]]},
+14:{t:"Happy New Year",ta:"سنة جديدة سعيدة",x:"It is the last night of the year. The Carter family is talking about plans for the new year. Mr. Carter is going to fix the old car. Mrs. Carter is going to paint the living room. Their daughter is going to study French. Their son wants to learn swimming. Everybody is excited.",c:[["Mrs. Carter is going to paint the living room.",1],["The son wants to learn French.",0]]},
+15:{t:"The Wilsons' Party",ta:"حفلة الويلسونز",x:"Last Saturday, the Wilsons had a party. Mrs. Wilson cooked dinner and baked a cake. Mr. Wilson cleaned the yard. They invited all their friends. The guests arrived at seven. They danced, laughed, and stayed until midnight.",c:[["The party was last Sunday.",0],["The guests arrived at seven.",1]]},
+16:{t:"Late for Work",ta:"متأخر على الشغل",x:"Victor got up early yesterday. He brushed his teeth and ate breakfast. He ran to the bus stop, but he missed the bus. He drove his car, but the traffic was terrible. He arrived late for work. His supervisor was angry.",c:[["Victor missed the bus yesterday.",1],["Victor arrived early for work.",0]]},
+17:{t:"Maria Gomez",ta:"ماريا جوميز",x:"Maria Gomez was born in Peru. She was a poor girl, but she was smart. She moved to America in 1990. Her first job was in a shoe factory. She studied English at night. Now she is healthy and happy. Her life is comfortable.",c:[["Maria was born in Peru.",1],["Her first job was in a car factory.",0]]}
+};
+/* قاموس الكلمة الضاغطة (عربي + نوع الكلمة) */
+const D={the:["الـ (أداة تعريف)","أداة"],a:["واحد","أداة"],an:["واحد","أداة"],is:["يكون","فعل"],am:["أكون","فعل"],are:["يكونوا","فعل"],was:["كان","فعل"],were:["كانوا","فعل"],be:["يكون","فعل"],to:["لكي/إلى","حرف"],of:["من/بتاع","حرف"],in:["في","حرف جر"],on:["على","حرف جر"],at:["في/عند","حرف جر"],from:["من","حرف جر"],and:["و","حرف عطف"],but:["بس","حرف عطف"],or:["أو","حرف عطف"],because:["لأن","حرف"],not:["مش","نفي"],no:["لا","نفي"],yes:["نعم","جواب"],he:["هو","ضمير"],she:["هي","ضمير"],it:["هو (لغير العاقل)","ضمير"],they:["هم","ضمير"],we:["إحنا","ضمير"],you:["إنت","ضمير"],i:["أنا","ضمير"],my:["بتاعي","ملك"],his:["بتاعه","ملك"],her:["بتاعها","ملك"],its:["بتاعه","ملك"],our:["بتاعنا","ملك"],your:["بتاعك","ملك"],their:["بتاعهم","ملك"],me:["أنا (مفعول)","ضمير"],him:["هو (مفعول)","ضمير"],them:["هم (مفعول)","ضمير"],this:["ده","إشارة"],that:["ده","إشارة"],these:["دول","إشارة"],those:["دول","إشارة"],there:["فيه","ظرف"],here:["هنا","ظرف"],who:["مين","استفهام"],what:["إيه","استفهام"],where:["فين","استفهام"],how:["إزاي","استفهام"],do:["فعل مساعد","فعل"],does:["فعل مساعد","فعل"],did:["فعل مساعد للماضي","فعل"],don't:["مش","نفي"],doesn't:["مش","نفي"],didn't:["معملش","نفي"],isn't:["مش","نفي"],aren't:["مش","نفي"],can:["يقدر","فعل"],can't:["مش قادر","فعل"],have:["يملك/عنده","فعل"],has:["عنده","فعل"],had:["كان عنده","فعل"],want:["عايز","فعل"],wants:["عايز","فعل"],go:["يروح","فعل"],going:["رايح","فعل"],got:["قام/بقى","فعل"],so:["عشان كده","حرف"],very:["أوي","ظرف"],always:["دايمًا","ظرف"],usually:["عادة","ظرف"],never:["عمره ما","ظرف"],rarely:["نادرًا","ظرف"],now:["دلوقتي","ظرف"],today:["النهاردة","ظرف"],yesterday:["إمبارح","ظرف"],every:["كل","صفة"],all:["كل","صفة"],last:["اللي فات","صفة"],until:["لحد","حرف"],during:["خلال","حرف"],about:["عن","حرف"],with:["مع","حرف"],together:["سوا","ظرف"],alone:["لوحده","ظرف"],nobody:["محدش","ضمير"],everybody:["كل الناس","ضمير"],anything:["أي حاجة","ضمير"],people:["ناس","اسم"],boy:["ولد","اسم"],girl:["بنت","اسم"],family:["عيلة","اسم"],friend:["صاحب","اسم"],friends:["أصحاب","اسم"],son:["ابن","اسم"],daughter:["بنت (ابنة)","اسم"],father:["أب","اسم"],mother:["أم","اسم"],brother:["أخ","اسم"],sister:["أخت","اسم"],grandparents:["الجد والجدة","اسم"],house:["بيت","اسم"],home:["البيت","اسم"],apartment:["شقة","اسم"],room:["أوضة","اسم"],closet:["دولاب","اسم"],office:["مكتب/شغل","اسم"],street:["شارع","اسم"],city:["مدينة","اسم"],car:["عربية","اسم"],bus:["أتوبيس","اسم"],stop:["محطة","اسم"],work:["شغل/يشتغل","اسم/فعل"],works:["يشتغل","فعل"],working:["بيشتغل","فعل"],school:["مدرسة","اسم"],teacher:["مدرس","اسم"],student:["طالب","اسم"],students:["طلاب","اسم"],class:["فصل","اسم"],english:["إنجليزي","اسم"],book:["كتاب","اسم"],books:["كتب","اسم"],newspaper:["جريدة","اسم"],newspapers:["جرايد","اسم"],music:["موسيقى","اسم"],tv:["تليفزيون","اسم"],dinner:["عشا","اسم"],breakfast:["فطار","اسم"],milk:["حليب","اسم"],food:["أكل","اسم"],cake:["كيك","اسم"],good:["كويس","صفة"],bad:["وحش","صفة"],big:["كبير","صفة"],small:["صغير","صفة"],happy:["مبسوط","صفة"],sad:["زعلان","صفة"],tired:["مرهق","صفة"],busy:["مشغول","صفة"],nice:["حلو","صفة"],beautiful:["جميل","صفة"],terrible:["فظيع","صفة"],sunny:["مشمس","صفة"],raining:["بتمطر","فعل"],cold:["برد","صفة"],weather:["الجو/الطقس","اسم"],quiet:["هادي","صفة"],angry:["غضبان","صفة"],sick:["تعبان","صفة"],excited:["متحمس","صفة"],smart:["ذكي","صفة"],poor:["فقير","صفة"],healthy:["صحي","صفة"],comfortable:["مريح","صفة"],lucky:["محظوظ","صفة"],famous:["مشهور","صفة"],old:["قديم","صفة"],new:["جديد","صفة"],dirty:["وسخ","صفة"],wet:["مبلول","صفة"],clean:["نضيف","صفة"],early:["بدري","ظرف"],late:["متأخر","صفة"],important:["مهم","صفة"],favorite:["المفضل","صفة"],absent:["غايب","صفة"],kitchen:["المطبخ","اسم"],yard:["حوش البيت","اسم"],beach:["شاطئ","اسم"],park:["جنينة","اسم"],bank:["بنك","اسم"],hospital:["مستشفى","اسم"],library:["مكتبة","اسم"],supermarket:["سوبر ماركت","اسم"],restaurant:["مطعم","اسم"],mall:["مول","اسم"],store:["محل","اسم"],stores:["محلات","اسم"],shop:["محل","اسم"],shops:["محلات","اسم"],laboratory:["معمل","اسم"],factory:["مصنع","اسم"],party:["حفلة","اسم"],birthday:["عيد ميلاد","اسم"],telephone:["تليفون","اسم"],number:["رقم","اسم"],name:["اسم","اسم"],address:["عنوان","اسم"],desk:["ديسك","اسم"],desks:["دكك","اسم"],classroom:["فصل دراسي","اسم"],photograph:["صورة","اسم"],bicycle:["عجلة","اسم"],windows:["شبابيك","اسم"],teeth:["سنان","اسم"],socks:["شراب","اسم"],shirts:["قمصان","اسم"],pants:["بنطلون","اسم"],jacket:["جاكت","اسم"],gloves:["جوانتيات","اسم"],purple:["بنفسجي","صفة"],green:["أخضر","صفة"],wear:["يلبس","فعل"],puts:["يحط","فعل"],look:["يبدو/يبص","فعل"],looking:["بيدور","فعل"],see:["يشوف","فعل"],call:["يتصل","فعل"],speak:["يتكلم","فعل"],speaks:["يتكلم","فعل"],live:["يسكن","فعل"],lives:["يسكن","فعل"],read:["يقرا","فعل"],reading:["بيقرا","فعل"],cook:["يطبخ","فعل"],cooking:["بيطبخ","فعل"],cleaning:["بينضف","فعل"],wash:["يغسل","فعل"],washing:["بيغسل","فعل"],fix:["يصلح","فعل"],fixing:["بيصلح","فعل"],brushing:["بينظف بالفرشة","فعل"],sleep:["ينام","فعل"],sleeping:["نايم","فعل"],play:["يلعب","فعل"],playing:["بيلعب","فعل"],listening:["بيسمع","فعل"],ride:["يركب","فعل"],riding:["راكب","فعل"],drive:["يسوق","فعل"],drove:["ساق","فعل"],ran:["جرى","فعل"],eat:["ياكل","فعل"],ate:["اكل","فعل"],study:["يذاكر","فعل"],studying:["بيذاكر","فعل"],studied:["ذاكر","فعل"],stay:["يفضل/يقعد","فعل"],stayed:["قعد","فعل"],visit:["يزور","فعل"],invited:["عزموا","فعل"],arrived:["وصلوا","فعل"],danced:["رقصوا","فعل"],laughed:["ضحكوا","فعل"],smiling:["بيبتسم","فعل"],cry:["يعيط","فعل"],talking:["بيتكلموا","فعل"],says:["بيقول","فعل"],forget:["ينسى","فعل"],forgetting:["ينسى","فعل"],missed:["فوّت","فعل"],learn:["يتعلم","فعل"],baked:["خبزت","فعل"],paint:["يدهن","فعل"],plans:["خطط","اسم"],time:["وقت","اسم"],morning:["صبح","اسم"],night:["ليل","اسم"],midnight:["نص الليل","اسم"],week:["أسبوع","اسم"],weekend:["الويكند","اسم"],monday:["الإثنين","اسم"],saturday:["السبت","اسم"],sunday:["الأحد","اسم"],day:["يوم","اسم"],year:["سنة","اسم"],front:["أمام","اسم"],language:["لغة","اسم"],italian:["إيطالي","صفة"],american:["أمريكي","صفة"],french:["فرنساوي","صفة"],afraid:["خايف","صفة"],job:["شغلانة","اسم"],shoe:["جزمة","اسم"],life:["حياة","اسم"],born:["اتولد","فعل"],peru:["بيرو","اسم"],america:["أمريكا","اسم"],mexico:["المكسيك","اسم"],moved:["انتقلت","فعل"],traffic:["زحمة","اسم"],supervisor:["المدير","اسم"],owners:["أصحاب","اسم"],video:["فيديو","اسم"],shopping:["تسوق","اسم"],brewster:["بروستر (مدينة)","اسم"],secretary:["سكرتير","اسم"],clerk:["موظف","اسم"],letters:["خطابات","اسم"],types:["يكتب على الآلة","فعل"],fun:["ممتع","صفة"],vacation:["إجازة","اسم"],shame:["خسارة","اسم"],guests:["الضيوف","اسم"],news:["أخبار","اسم"],reporter:["مذيع","اسم"],scientist:["عالم","اسم"],actress:["ممثلة","اسم"],close:["مقرّبين","صفة"],baseball:["بيسبول","اسم"],mr:["السيد","لقب"],mrs:["السيدة","لقب"],river:["نهر","اسم"],maria:["ماريا","اسم"],julie:["جولي","اسم"],anna:["آنا","اسم"],fred:["فريد","اسم"],chen:["تشين","اسم"],lopez:["لوبيز","اسم"],victor:["فيكتور","اسم"],herbert:["هربرت","اسم"],jack:["جاك","اسم"],tom:["توم","اسم"],carter:["كارتر","اسم"],wilsons:["الويلسونز","اسم"],garcia:["جارسيا","اسم"],dicarlo:["دي كارلو","اسم"],joe:["جو","اسم"],lisa:["ليزا","اسم"],ahmed:["أحمد","اسم"],blaine:["بلين","اسم"],herbert's:["هربرت (ملكية)","اسم"],wilsons':["الويلسونز (ملكية)","اسم"],julie's:["جولي (ملكية)","اسم"],fred's:["فريد (ملكية)","اسم"]};
+/* الفقرة الطريفة */
+const FUN={
+eW:["سبحان الله 😅 كانت قدامك يا صاحبي!","يا نهار أبيض! دي كانت سهلة أوي 😂","هوّه إنت مستعجل ولا إيه؟ 👀","خليك مركّز شوية، الكلمة كانت واقفة قدامك 😌","برضو؟! ده كان Warm-up بس 😂"],
+mWb:["روح العب يا ضابط بعيد شوية وارجع تاني وانت مركّز 😂‍️","يا سيدي إنت لسه محتاج تراجع كويس، مش عيب 💪","معلش يا كبير، مرة جاية هتظبطها 🔥"],
+mWg:["على الطلاق دي هتجيب لي جلطة 😂😭","يا ستي هدّي شوية وركزي معايا 😅","معلش يا قمر، هنعديها المرة دي وبس 😌"],
+bWb:["يا عم إنت تقيل عليا 😭 روح اشرب حاجة سقعة وارجع 🥤","خلاص كده تعتبر Restart يا كبير، من الأول وجديد 🔄😂","ده انت مذاكرتش خالص ولا إيه الموضوع؟! 😂"],
+bWg:["بالثلاث مش هعرف أساعدك تاني لو استمرينا كده 😭😂","معايا مالكيش غير المذاكرة يا ستي، مفيش حل تاني 😅","لأ استنى، إنتِ فاكرة إحنا في مطبخ ولا إيه؟! 😂 بس هزار طبعًا، يلا نراجع تاني"],
+ok:["تمام يا نجم! 🌟","أيوة كده بالظبط 👌","برافو عليك 🔥"],
+st:["إنت مصمم ولا إيه؟! 🔥 {n} صح على التوالي!","واقف زي الصخرة 🪨 محدش قدامك النهاردة!","خلاص بقى المستوى ده سهل عليك، يلا ننتقل للي بعده 🚀"],
+stB:"يا نجم دنيا! كده بقى إنت الكابتن 🎖️",stG:"يا قمر إنتِ ست الكل النهاردة 👑"
+};
+/* ================= أدوات ================= */
+const $=s=>document.querySelector(s);
+const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem("gf_"+k)||"null"):localStorage.setItem("gf_"+k,JSON.stringify(v));
+let streak=LS("streak")||0, vCh=1,gCh=1,rCh=1, pendingNav=null;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function norm(s){return (s||"").toLowerCase().replace(/[.,!?؛;'"]/g,"").replace(/\s+/g," ").trim()}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("en-US"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));$("#landing").style.display=p==="landing"?"flex":"none";if(p!=="landing")$("#"+p).classList.add("on");window.scrollTo(0,0)}
+function startApp(p){if(!LS("gender")){pendingNav=p||"home";$("#modal").style.display="flex";return}go(p||"home")}
+function setGender(g){LS("gender",g);$("#modal").style.display="none";$("#helloName").textContent=g==="b"?"كابتن":"قمر";go(pendingNav||"home")}
+function toast(msg,color){const t=$("#toast");t.textContent=msg;t.style.background=color||"var(--yellow)";t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2600)}
+function feedback(ok,sev){ // sev: 1 بسيطة 2 متوسطة 3 كبيرة
+  if(ok){streak++;LS("streak",streak);
+    if(Math.random()<0.7){let m=rnd(FUN.ok);if(streak>=5&&streak%5===0){m=rnd(FUN.st).replace("{n}",streak)+(LS("gender")==="g"?" "+FUN.stG:" "+FUN.stB)}toast(m,"var(--yellow)")}
+  }else{streak=0;LS("streak",streak);
+    if(Math.random()<0.7){const g=LS("gender")==="g";toast(sev===1?rnd(FUN.eW):sev===2?(g?rnd(FUN.mWg):rnd(FUN.mWb)):(g?rnd(FUN.bWg):rnd(FUN.bWb)),"var(--yellow)")}
+  }}
+function chips(el,n,cur,fn){el.innerHTML="";for(let i=1;i<=n;i++){const b=document.createElement("button");b.className="chip"+(i===cur?" on":"");b.textContent="Chapter "+i;b.onclick=()=>fn(i);el.appendChild(b)}}
+/* ================= المفردات ================= */
+chips($("#vChips"),17,vCh,i=>{vCh=i;chips($("#vChips"),17,vCh,arguments.callee.caller?i:i);renderVChips(i);$("#vArea").innerHTML=""});
+function renderVChips(i){vCh=i;chips($("#vChips"),17,vCh,renderVChips)}
+renderVChips(1);
+let cardQ=[],cardI=0;
+function startCards(){const srs=LS("srs")||{};const now=Date.now();
+  cardQ=V[vCh].filter(w=>!srs[w[0]]||srs[w[0]].due<=now).map(w=>w[0]);
+  if(!cardQ.length)cardQ=V[vCh].map(w=>w[0]);
+  cardI=0;showCard(srs)}
+function showCard(srs){srs=srs||LS("srs")||{};const a=$("#vArea");
+  if(cardI>=cardQ.length){a.innerHTML='<div class="card"><h3>خلصت مراجعة الوحدة دي 🎉</h3><p>السيستم سجّل مواعيد المراجعة الجاية بنظام التكرار المتباعد (SM-2) ⏳</p></div>';return}
+  const w=V[vCh].find(x=>x[0]===cardQ[cardI]);
+  a.innerHTML=`<div class="card"><div class="hud"><span class="lvl">بطاقة ${cardI+1} من ${cardQ.length}</span><button class="spk" onclick="speak('${w[0].replace(/'/g,"")}')">🔊</button></div>
+  <div class="qBox">${w[0]}</div><div id="rev" style="display:none;text-align:center"><h3 style="color:var(--yellow);font-size:1.4rem">${w[1]}</h3><p style="color:#94A3B8">${w[2]}</p>
+  <div class="btnRow" style="justify-content:center;margin-top:14px"><button class="btn" onclick="gradeCard(1)">فاكرها ✅</button><button class="btnO" style="border-color:var(--no);color:var(--no)" onclick="gradeCard(0)">مش فاكرها ❌</button></div></div>
+  <div class="btnRow" style="justify-content:center;margin-top:14px"><button class="btnO" id="revBtn" onclick="this.style.display='none';document.getElementById('rev').style.display='block'">ورّيني المعنى 👀</button></div></div>`}
+function gradeCard(ok){const srs=LS("srs")||{};const iv=[1,3,7,14,30];let e=srs[cardQ[cardI]]||{i:0,due:0};
+  e.i=ok?Math.min(e.i+1,4):0;e.due=Date.now()+iv[e.i]*864e5;srs[cardQ[cardI]]=e;LS("srs",srs);
+  feedback(ok,1);cardI++;showCard(srs)}
+let vqWord=null;
+function startVQuiz(){const srs=LS("vq")||{};const w=V[vCh][Math.floor(Math.random()*V[vCh].length)];vqWord=w;const lvl=(srs[w[0]]||1);
+  const a=$("#vArea");
+  if(lvl===1){const wrongs=V[vCh].filter(x=>x[0]!==w[0]).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1]);const opts=[w[1],...wrongs].sort(()=>Math.random()-.5);
+    a.innerHTML=qHTML("المستوى 1: اختار المعنى الصح 👇",`<div class="qBox">${w[0]} <button class="spk" onclick="speak('${w[0].replace(/'/g,"")}')">🔊</button></div><div class="opts">`+opts.map(o=>`<button class="opt" onclick="vAns(this,'${o===w[1]}','${w[0]}')">${o}</button>`).join("")+"</div>")}
+  else if(lvl===2){a.innerHTML=qHTML("المستوى 2: اكتب الكلمة بالإنجليزي ✍️",`<div class="qBox" style="font-family:Cairo;direction:rtl">${w[1]} (${w[2]})</div><div style="text-align:center"><input type="text" id="vIn" placeholder="Type in English..."><br><button class="btn" style="margin-top:10px" onclick="vAns(null,document.getElementById('vIn').value,'${w[0]}')">تحقق ✔</button></div>`)}
+  else{a.innerHTML=qHTML("المستوى 3: اسمع واكتب اللي سمعته 🎧",`<div style="text-align:center"><button class="spk" style="width:60px;height:60px;font-size:1.6rem" onclick="speak('${w[0].replace(/'/g,"")}')">🔊</button><br><br><input type="text" id="vIn" placeholder="What did you hear?"><br><button class="btn" style="margin-top:10px" onclick="vAns(null,document.getElementById('vIn').value,'${w[0]}')">تحقق ✔</button></div>`)}
+  a.innerHTML+=hudHTML("اختبار مفردات — Chapter "+vCh)}
+function qHTML(t,b){return `<div class="card"><h3 style="margin-bottom:12px">${t}</h3>${b}</div>`}
+function hudHTML(t){return `<div class="hud" style="margin-bottom:10px"><span class="lvl">${t}</span><span class="streak">🔥 ${streak}</span></div>`}
+function vAns(el,val,word){const srs=LS("vq")||{};const ok=el?val==="true":norm(val)===norm(word);
+  if(el){el.classList.add(ok?"ok":"no")}
+  srs[word]=ok?Math.min((srs[word]||1)+1,3):1;LS("vq",srs);feedback(ok,(srs[word]||1));
+  setTimeout(()=>{if(ok)toast("الإجابة: "+word,"var(--ok)");startVQuiz()},ok?900:1600)}
+/* ================= القواعد ================= */
+chips($("#gChips"),17,gCh,renderGChips);
+function renderGChips(i){gCh=i;chips($("#gChips"),17,gCh,renderGChips);showGrammar()}
+renderGChips(1);
+function showGrammar(){const g=G[gCh],st=LS("gl")||{},cs=st[gCh]||{l:1,s:0};
+  $("#gArea").innerHTML=`<div class="card"><div class="hud"><span class="lvl">مستواك الحالي: ${cs.l} من 4</span><span class="streak">🔥 ${streak}</span></div><h3 style="color:var(--cyan)">📘 القاعدة — Chapter ${gCh}</h3><p style="font-size:1.1rem;margin-top:8px">${g.r}</p></div><div id="gQ"></div>`;
+  gQuestion(cs)}
+function gQuestion(cs){const g=G[gCh],q=g.q[cs.l-1];const a=$("#gQ");
+  const titles=["المستوى 1: اختيار من متعدد 🟢","المستوى 2: كمّل الفراغ 🟡","المستوى 3: حوّل الجملة 🟠","المستوى 4: صحّح الغلطة 🔴"];
+  if(q.t==="mc"){a.innerHTML=qHTML(titles[0]+` — Chapter ${gCh}`,`<div class="qBox">${q.q}</div><div class="opts">`+q.o.map(o=>`<button class="opt" onclick="gAns(this,'${norm(o)===norm(q.a)}',${cs.l})">${o}</button>`).join("")+"</div>")}
+  else{a.innerHTML=qHTML(titles[cs.l-1]+` — Chapter ${gCh}`,`<div class="qBox">${q.q}</div><div style="text-align:center"><input type="text" id="gIn" placeholder="Your answer..."><br><button class="btn" style="margin-top:10px" onclick="gAns(null,norm(document.getElementById('gIn').value)===norm('${q.a}'),${cs.l},'${q.a.replace(/'/g,"")}')">تحقق ✔</button></div>`)}
+  window._gq=q}
+function gAns(el,ok,lvl,ansTxt){const st=LS("gl")||{};let cs=st[gCh]||{l:1,s:0};const q=window._gq;
+  if(el)el.classList.add(ok?"ok":"no");
+  if(ok){cs.s++;if(cs.s>=3){cs.l=Math.min(cs.l+1,4);cs.s=0;if(cs.l>lvl)toast("ترقّيت للمستوى "+cs.l+"! 🚀","var(--ok)")}}
+  else{cs.l=1;cs.s=0}
+  st[gCh]=cs;LS("gl",st);feedback(ok,lvl);
+  setTimeout(()=>{if(!ok)toast("الإجابة الصح: "+(ansTxt||q.a),"var(--no)");showGrammar()},ok?900:1800)}
+/* ================= القراءة ================= */
+chips($("#rChips"),17,rCh,renderRChips);
+function renderRChips(i){rCh=i;chips($("#rChips"),17,rCh,renderRChips);showPassage()}
+renderRChips(1);
+function showPassage(){const p=P[rCh];
+  const words=p.x.split(/(\s+)/).map(tok=>{if(!/^[a-zA-Z]/.test(tok))return tok;const clean=tok.toLowerCase().replace(/[.,!?;]/g,"");
+    return `<span class="w" onclick="popWord(event,'${clean}',this)">${tok}</span>`}).join("");
+  $("#rArea").innerHTML=`<div class="card"><div class="hud"><div><h3 class="en" style="font-size:1.4rem">${p.t}</h3><span style="color:#94A3B8">${p.ta} — Chapter ${rCh}</span></div><button class="btn" onclick="speak(\`${p.x.replace(/`/g,"")}\`)">استمع للقطعة كاملة 🎧</button></div>
+  <p class="passage" style="margin-top:16px">${words}</p></div>
+  <div class="card"><h3>Reading Check-Up ✅</h3>${p.c.map((c,i)=>`<div style="margin:12px 0"><p class="en" style="font-size:1.05rem">${c[0]}</p><div class="opts" style="margin-top:6px"><button class="opt" onclick="rAns(this,${1===c[1]},'${c[0].replace(/'/g,"")}')">True</button><button class="opt" onclick="rAns(this,${0===c[1]},'${c[0].replace(/'/g,"")}')">False</button></div></div>`).join("")}</div>`}
+function rAns(el,ok){el.classList.add(ok?"ok":"no");feedback(ok,1);setTimeout(showPassage,1200)}
+function popWord(ev,w,el){const d=D[w];const p=$("#pop");const sent=findSentence(P[rCh].x,w);
+  p.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><span class="ar">${d?d[0]:"—"}</span><button class="spk" style="width:32px;height:32px" onclick="speak('${w}')">🔊</button></div>
+  <div class="pos">${d?d[1]:""} • <span class="en">${w}</span></div><div class="ctx">${sent}</div>`;
+  p.style.display="block";
+  const r=el.getBoundingClientRect();p.style.top=Math.min(r.bottom+8,innerHeight-150)+"px";p.style.left=Math.max(8,Math.min(r.left-100,innerWidth-280))+"px";
+  ev.stopPropagation()}
+function findSentence(txt,w){const s=txt.split(/(?<=[.!?])\s+/);return (s.find(x=>x.toLowerCase().includes(w))||"").replace(/</g,"")}
+document.addEventListener("click",e=>{if(!e.target.closest("#pop")&&!e.target.classList.contains("w"))$("#pop").style.display="none"});
+/* ================= الامتحان الشامل ================= */
+function startExamIntro(){$("#eArea").innerHTML=`<div class="card" style="text-align:center"><h3>استعد يا بطل، الجاي ده مش هزار! 😤🔥</h3>
+<p style="margin:12px 0">امتحان شامل من 3 أقسام بيغطي المفردات والقواعد والقراءة — 100 درجة.<br>القسم الأول (تعرف) 25 • القسم التاني (تطبيق) 40 • القسم التالت (فهم عميق) 35</p>
+<p style="color:#94A3B8">الوقت: 45 دقيقة ⏱️ — ممنوع التخمين البطيء 😉</p>
+<button class="btn" style="margin-top:16px" onclick="buildExam()">يلا نبدأ الامتحان </button></div>`}
+startExamIntro();
+let EX=[],eTimer=null;
+function pick(arr,n){return [...arr].sort(()=>Math.random()-.5).slice(0,n)}
+function buildExam(){EX=[];const chs=Object.keys(G).map(Number);
+  pick(chs,3).forEach(c=>EX.push({s:1,kind:"gmc",c,q:G[c].q[0]}));
+  pick(chs,2).forEach(c=>{const w=rnd(V[c]);EX.push({s:1,kind:"vmc",w,wrongs:V[c].filter(x=>x[0]!==w[0]).sort(()=>Math.random()-.5).slice(0,3)})});
+  pick(chs,4).forEach(c=>EX.push({s:2,kind:"fill",c,q:G[c].q[1]}));
+  pick(chs,2).forEach(c=>EX.push({s:2,kind:"trans",c,q:G[c].q[2]}));
+  const pc=pick(chs,1)[0];EX.push({s:3,kind:"pass",c:pc});
+  EX.push({s:3,kind:"tf",c:pc,q:P[pc].c[0]},{s:3,kind:"tf",c:pc,q:P[pc].c[1]});
+  pick(chs,2).forEach(c=>EX.push({s:3,kind:"err",c,q:G[c].q[3]}));
+  EX.push({s:3,kind:"free"});
+  let html=`<div class="hud"><span class="lvl">الامتحان الشامل — 100 درجة</span><span class="timer" id="tmr">45:00</span></div>`;
+  html+=`<div class="secT">القسم الأول — التعرف والفهم (25 درجة)</div>`;
+  EX.forEach((q,i)=>{q.i=i;
+    if(q.i===5)html+=`<div class="secT">القسم التاني — التطبيق (40 درجة)</div>`;
+    if(q.i===11)html+=`<div class="secT">القسم التالت — الفهم العميق (35 درجة)</div>`;
+    html+=exQ(q)});
+  html+=`<div style="text-align:center;margin-top:20px"><button class="btn" onclick="submitExam()">سلّم ورقك 📤</button></div>`;
+  $("#eArea").innerHTML=html;
+  let sec=45*60;eTimer=setInterval(()=>{sec--;const m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");const t=$("#tmr");if(t)t.textContent=m+":"+s;if(sec<=0){clearInterval(eTimer);submitExam()}},1000);
+  window.scrollTo(0,0)}
+function exQ(q){const n=q.i+1;
+  if(q.kind==="gmc")return `<div class="card"><b>س${n} (5 د):</b><div class="qBox">${q.q.q}</div><div class="opts">`+q.q.o.map(o=>`<button class="opt" onclick="sel(this)">${o}</button>`).join("")+`</div></div>`;
+  if(q.kind==="vmc")return `<div class="card"><b>س${n} (5 د):</b> اختار معنى: <span class="en" style="font-weight:700">${q.w[0]}</span> <button class="spk" onclick="speak('${q.w[0].replace(/'/g,"")}')">🔊</button><div class="opts" style="margin-top:8px">`+[q.w,...q.wrongs].sort(()=>Math.random()-.5).map(o=>`<button class="opt" onclick="sel(this)">${o[1]}</button>`).join("")+`</div></div>`;
+  if(q.kind==="fill")return `<div class="card"><b>س${n} (6 د):</b><div class="qBox">${q.q.q}</div><div style="text-align:center"><input type="text" data-a="${i2(q)}" placeholder="Your answer..."></div></div>`;
+  if(q.kind==="trans")return `<div class="card"><b>س${n} (8 د):</b><div class="qBox">${q.q.q}</div><div style="text-align:center"><input type="text" data-a="${i2(q)}" placeholder="Write the full sentence..."></div></div>`;
+  if(q.kind==="pass"){const p=P[q.c];return `<div class="card"><b>قطعة القراءة — Chapter ${q.c}:</b><p class="passage" style="font-size:1.1rem">${p.x}</p><button class="spk" style="margin-top:8px" onclick="speak(\`${p.x.replace(/`/g,"")}\`)">🔊</button></div>`}
+  if(q.kind==="tf")return `<div class="card"><b>س${n} (5 د):</b><div class="qBox" style="font-size:1.1rem">${q.q[0]}</div><div class="opts"><button class="opt" onclick="sel(this)">True</button><button class="opt" onclick="sel(this)">False</button></div></div>`;
+  if(q.kind==="err")return `<div class="card"><b>س${n} (8 د):</b> صحّح الغلطة (اكتب الكلمة/الجملة الصح):<div class="qBox" style="font-size:1.1rem">${q.q.q}</div><div style="text-align:center"><input type="text" data-a="${i2(q)}" placeholder="The correct answer..."></div></div>`;
+  return `<div class="card"><b>س${n} (9 د):</b> إنتاج حر ✍️ — اكتب 3 جمل عن يومك إمبارح، واستخدم فعل منتظم وفعل شاذ على الأقل.<textarea rows="4" style="width:100%;max-width:100%"></textarea><p style="color:#94A3B8;font-size:.85rem">نموذج إجابة للمراجعة: I worked at the office. I ate lunch with my friend. I went home late.</p></div>`}
+function i2(q){return q.i}
+function sel(el){el.parentElement.querySelectorAll(".opt").forEach(o=>o.style.border="3px solid transparent");el.style.border="3px solid var(--cyan)";el.parentElement.dataset.sel=el.textContent}
+function submitExam(){clearInterval(eTimer);let score=0,key=[];
+  EX.forEach(q=>{const n=q.i+1;let ok=false,ans="",pts=0;
+    if(q.kind==="gmc"){pts=5;ans=q.q.a;ok=norm(getSel(q))===norm(q.q.a)}
+    if(q.kind==="vmc"){pts=5;ans=q.w[1];ok=getSel(q)===q.w[1]}
+    if(q.kind==="fill"){pts=6;ans=q.q.a;ok=norm(getIn(q))===norm(q.q.a)}
+    if(q.kind==="trans"){pts=8;ans=q.q.a;ok=norm(getIn(q))===norm(q.q.a)}
+    if(q.kind==="tf"){pts=5;ans=q.q[1]?"True":"False";ok=getSel(q)===ans}
+    if(q.kind==="err"){pts=8;ans=q.q.a;ok=norm(getIn(q))===norm(q.q.a)}
+    if(q.kind==="free"){pts=9;ans="تقييم ذاتي — نموذج: I worked... I ate... I went...";ok=confirm("قيّمت نفسك بصدق وإجاباتك سليمة؟ (درجة الإنتاج الحر)")}
+    if(ok)score+=pts;
+    key.push(`س${n}: ${ans} — ${q.q&&q.q.w?q.q.w:(q.kind==="tf"?"حسب القطعة":"")}`)});
+  const pct=score;let msg=pct>=85?"يا حبيبي إنت وحش أوي! 😍 كده تستاهل استراحة.":pct>=50?"برافو! 👌 بس لسه فيه شوية مراجعة صغيرين.":"معلش يا كبير، مرة جاية هتضربها ضرب النار 💪 المذاكرة هي الحل.";
+  $("#eArea").innerHTML=`<div class="card" style="text-align:center"><h3 style="font-size:2rem;color:${pct>=50?"var(--ok)":"var(--no)"}">درجتك: ${score} من 100</h3><p style="font-size:1.2rem;margin:12px 0">${msg}</p></div>
+  <div class="card"><h3>🔑 Answer Key — نموذج الإجابة</h3>${key.map(k=>`<p style="margin:6px 0;border-bottom:1px solid #334155;padding-bottom:6px">${k}</p>`).join("")}</div>
+  <div style="text-align:center"><button class="btn" onclick="startExamIntro()">امتحان تاني 🔁</button></div>`;
+  window.scrollTo(0,0)}
+function getSel(q){const c=document.querySelectorAll(".card")[0];const cards=document.querySelectorAll("#eArea .card");const card=cards[q.i];return card?card.querySelector(".opts")?.dataset.sel||"":""}
+function getIn(q){const cards=document.querySelectorAll("#eArea .card");const card=cards[q.i];const inp=card?card.querySelector("input"):null;return inp?inp.value:""}
+</script>
+</body>
+</html>
